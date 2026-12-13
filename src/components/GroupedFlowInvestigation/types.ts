@@ -6,6 +6,8 @@ import type { FlowDiagramDefinition, FlowDiagramObservation } from "../GroupedFl
 export interface GroupedFlowInvestigationProps {
   /** Offer a plain-language entry into the existing, user-initiated investigation. */
   readonly guided?: boolean;
+  /** Optional host label and identity for a single failed service wait. */
+  readonly serviceEntry?: import("./serviceWalk/model").ServiceEntry;
   /** Host-approved copy for one exact recording, selection and supported cause. Never a query input. */
   readonly causeNote?: {
     readonly binding: object;

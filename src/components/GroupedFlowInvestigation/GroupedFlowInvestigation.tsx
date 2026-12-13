@@ -5,7 +5,8 @@ import { GroupedFlowDiagram } from "../GroupedFlowDiagram/GroupedFlowDiagram";
 import { projectGroupedFlowDiagram } from "../GroupedFlowDiagram/layout";
 import type { GroupedFlowDiagramModel } from "../GroupedFlowDiagram/types";
 import { InvestigationPanel, InvestigationPanelView } from "../InvestigationPanel/InvestigationPanel";
-import { admitVisualExplanation } from "../InvestigationPanel/admission";
+import { admitGroupedExplanation, readServiceEntry } from "./serviceWalk/model";
+import { ServiceGraph, ServiceStart } from "./serviceWalk/ServiceGraph";
 import { useInvestigationQuery } from "../InvestigationPanel/useInvestigationQuery";
 import type { InvestigationPort } from "../InvestigationPanel/types";
 import { projectInvestigation } from "./projection";
@@ -36,8 +37,10 @@ export function GroupedFlowInvestigation(props: GroupedFlowInvestigationProps) {
   return <BoundGroupedFlowInvestigation {...props} coverageMode={props.guided ? "directional" : coverageMode} port={props.port} admitted={admitted.model} />;
 }
 
+GroupedFlowInvestigation.supportsServiceEntry = true;
+
 function BoundGroupedFlowInvestigation({ admitted, port, ...props }: GroupedFlowInvestigationProps & { admitted: GroupedFlowDiagramModel; port: InvestigationPort }) {
-  const controller = useInvestigationQuery(port, admitVisualExplanation);
+  const controller = useInvestigationQuery(port, admitGroupedExplanation);
   const { owner, selected } = controller;
   const ready = selected?.status === "ready" ? selected : undefined;
   const committedResult = useRef<{ owner: object; request: AbortController } | undefined>(undefined);
@@ -121,8 +124,9 @@ function BoundGroupedFlowInvestigation({ admitted, port, ...props }: GroupedFlow
     <InvestigationPanelView port={port} controller={controller} markLabels={props.markLabels} coverageMode={props.coverageMode} showAttention={false} focusExternalRequests={false} showRelationshipOmissions={false} />
     {ready && <DependencyEvidence result={ready.result} direction={phase} labels={port.labels} />}
   </>;
-  return <section className={props.className} aria-label={props["aria-label"] ?? "Grouped flow investigation"}
-    style={{ display: "grid", gap: 16, minWidth: 0, color: theme.textPrimary, fontFamily: theme.fontSans, ...props.style }}>
+  const entry = readServiceEntry(props.serviceEntry, owner, guide?.issue?.id);
+  const walk = ready?.result.serviceWalk;
+  const investigation = <>
     {guide ? <Guide key={diagramBindingKey} guide={guide} failed={!!selectedId && states.get(selectedId) === "failed"} selected={selectedId ? known.get(selectedId) : undefined}
       result={ready?.result} status={selected?.status} impact={phase === "impact"}
       note={ready && phase === "cause" && guide.root ? readCauseNote(props.causeNote, owner, ready.nodeId, guide.root.id) : undefined}
@@ -155,5 +159,20 @@ function BoundGroupedFlowInvestigation({ admitted, port, ...props }: GroupedFlow
       <button type="button" style={action} disabled={!ready || !selectedId} onClick={() => { if (ready) setFocusCommand(previous => ({ request: ready.request, phase, count: (previous?.count ?? 0) + 1 })); }}>Back to selected item</button>
     </div>
     {guide ? <details key={`evidence-${diagramBindingKey}`}><summary style={{ cursor: "pointer", padding: "8px 0" }}>See the recorded evidence</summary>{evidence}</details> : evidence}
+  </>;
+  const waiting = !controller.selection || (selected?.status === "loading" && selected.nodeId === entry?.nodeId);
+  return <section className={props.className} aria-label={props["aria-label"] ?? "Grouped flow investigation"}
+    style={{ display: "grid", gap: 16, minWidth: 0, color: theme.textPrimary, fontFamily: theme.fontSans, ...props.style }}>
+    {entry && waiting ? <ServiceStart entry={entry} loading={selected?.status === "loading"} start={() => controller.query(entry.nodeId)} />
+      : entry && ready?.nodeId === entry.nodeId && walk?.bindingId === entry.reference && !guide?.root
+        ? <>
+          <div hidden={phase === "impact" || whole}>
+            <ServiceGraph key={diagramBindingKey} entry={entry} times={walk}/>
+          </div>
+          <details>
+            <summary style={{ cursor: "pointer", padding: "8px 0" }}>Recorded steps</summary>
+            <div style={{ display: "grid", gap: 16, minWidth: 0 }}>{investigation}</div>
+          </details>
+        </> : investigation}
   </section>;
 }

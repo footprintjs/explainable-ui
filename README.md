@@ -2413,6 +2413,8 @@ backward path gets a replay and a separate source-impact action. Replay uses
 the existing answer. Selecting a different source asks the same bound port
 for a new answer. The guided view always uses directional coverage.
 
+A guided host can offer `serviceEntry` for a single recorded service error. Bind it to the same port object, recording reference and selected error. The response may carry a verified `serviceWalk`. On desktop the owner can follow the upper arrows back to the wait limit, then inspect the separate retry below. On a phone the two paths run up and down side by side. Replay works without a second request. [Service evidence and fallback](src/components/GroupedFlowInvestigation/serviceWalk/README.md) describes the contract.
+
 The optional `causeNote` has `binding` (the identical port binding object),
 `nodeId`, `rootCause`, `text`, and optionally `nextStep`. Provide reviewed plain
 text of at most 320 characters per field from that record. It is display
