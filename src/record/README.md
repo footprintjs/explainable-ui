@@ -1,7 +1,7 @@
 # Foottrace recording reader
 
 Import this entry from `footprint-explainable-ui/record`. It accepts one explicitly
-selected Foottrace 2 `TimeTravelSource`, including a saved commit log or a selected
+selected Foottrace 3 `TimeTravelSource`, including a saved commit log or a selected
 child history. Supply its recorded initial state and source-local read evidence when
 available. Foottrace constructs the stops, folds state and explains recorded writes.
 The host supplies labels, timing, diagrams and a controlled numeric step.

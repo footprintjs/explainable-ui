@@ -74,7 +74,9 @@ export function installConsumer({ fixture, archive, repo, env, graph = false, ve
         'if(typeof ui.ExplainableShell!=="function" || !chart.TracedFlow) throw new Error("Missing graph API");' + missingReader], { cwd: fixture, env });
     }
   } else {
-    assert.equal(versions.foottrace, '2.3.1', 'Test the lowest supported Foottrace release');
+    assert.equal(versions.foottrace, '3.3.1', 'Test the lowest supported Foottrace release');
+    assert.equal(readJSON(join(installed, 'package.json')).peerDependencies.foottrace, '^3.3.1');
+    assert.equal(readJSON(join(modules, 'foottrace', 'package.json')).version, versions.foottrace);
     assert.deepEqual(packages, [packageName, 'foottrace', 'react', '@types/react', 'csstype'].sort(),
       'The record-only React 19 installation must have exactly one physical copy of each declared package');
     assert.equal(createRequire(join(installed, 'package.json')).resolve('foottrace'),
