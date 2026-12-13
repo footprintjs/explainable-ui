@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- Opt-in guided investigations show a recorded path back to a supported source, a replay with reduced-motion support and an action to inspect that source’s impact. Hosts may supply a short note for one matching recording, selection and cause.
+
 ## [4.0.0-rc.1] - 2026-12-13
 
 ### Breaking changes

@@ -2406,6 +2406,20 @@ equivalent same-binding renders preserve it. On a narrow canvas the camera frame
 than shrinking every card to fit the entire graph. **Back to selected item** is an
 explicit camera action. Ordinary expansion remains under the user's control.
 
+For a shop owner, opt into `<GroupedFlowInvestigation guided {...props} />`.
+A single recorded failure or an unambiguous error mark offers **Show me why**.
+An error mark alone leaves the step's outcome unchanged. A supported, mapped
+backward path gets a replay and a separate source-impact action. Replay uses
+the existing answer. Selecting a different source asks the same bound port
+for a new answer. The guided view always uses directional coverage.
+
+The optional `causeNote` has `binding` (the identical port binding object),
+`nodeId`, `rootCause`, `text`, and optionally `nextStep`. Provide reviewed plain
+text of at most 320 characters per field from that record. It is display
+copy only. The library checks identity and evidence eligibility, not the truth
+of prose. Never put a speculative diagnosis or a private identifier in it.
+A new run requires a fresh binding. No explanation service runs in the UI.
+
 The [offline example](examples/grouped-investigation/README.md) uses the canonical
 record adapter and explain function from the accompanying candidate, rather than a
 prewritten root-cause answer. This API remains unreleased; application adoption and

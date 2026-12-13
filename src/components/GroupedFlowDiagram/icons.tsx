@@ -9,6 +9,7 @@ const paths: Readonly<Record<string, string>> = {
   lock: "M7 14h18v15H7z M11 14V8c0-8 10-8 10 0v6",
   alert: "M16 3 30 28H2z M16 11v8 M16 23h.1",
   flow: "M4 4h9v8H4z M20 20h9v8h-9z M8 12v12h12 M20 4h9v8h-9z M13 8h7",
+  decision: "M16 2 30 16 16 30 2 16Z M12 12a4 4 0 1 1 6 3.5q-2 1-2 3 M16 22v.1",
   step: "M5 5h22v22H5z M10 16l4 4 8-9",
 };
 

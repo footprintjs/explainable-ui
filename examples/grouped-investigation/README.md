@@ -20,6 +20,21 @@ candidates are not promoted to an answer. A step can finish successfully but
 return an unusable result: the Shipping rates issue in this example is a
 recorded business-rule finding, not proof of a carrier's internal fault.
 
+## Owner view
+
+Open [the same example in guided mode](http://127.0.0.1:5312/?owner).
+Choose **Show me why** or select the red **No shipping option** card. The
+highlight follows the saved failure through the decision to **Shipping rates**.
+**Replay the trail** lists those steps, including with reduced motion enabled.
+It makes no new query. **What did Shipping rates affect?** asks about that
+specific source and shows its recorded dependents. Use **Back to No shipping
+option** to investigate the failure again.
+
+The complete example recorded a zero rate count. It cannot establish a carrier
+outage, a faulty address or what the customer saw. The host supplies a short
+explanation and a suggestion only for this exact recording and pair of items.
+Switch to missing evidence or two possible reasons to see the difference.
+
 ## Structure and evidence have separate jobs
 
 The presentation definition and its observed branches are supplied explicitly.
