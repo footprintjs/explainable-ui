@@ -371,6 +371,14 @@ try {
     directory: join(scratch, "reader-below-browser-replay-fix"), archive, env,
     react: evidence.gates.graphWithoutReader.versions.react, version: "2.3.0", code: "ERESOLVE",
   });
+  evidence.gates.previousReaderFloor = verifyRejectedReader({
+    directory: join(scratch, "previous-reader-floor"), archive, env,
+    react: evidence.gates.graphWithoutReader.versions.react, version: "2.3.1", code: "ERESOLVE",
+  });
+  evidence.gates.readerBeforeAddressFix = verifyRejectedReader({
+    directory: join(scratch, "reader-before-address-fix"), archive, env,
+    react: evidence.gates.graphWithoutReader.versions.react, version: "3.3.0", code: "ERESOLVE",
+  });
   const prerequisites = installConsumer({ fixture, archive, repo, env });
   compareInstalledFiles(unpacked, installed);
   const fixtureDirectory = join(repo, "pilots/record-lens/fixtures");

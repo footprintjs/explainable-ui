@@ -6,7 +6,7 @@ import { buildRecordLensModel, createRecordLensReader } from "../../src/record/m
 const source = recording.snapshot;
 const sourceId = "parallel";
 
-describe("Foottrace 2 shared reader", () => {
+describe("Foottrace 3 shared reader", () => {
   it("reuses canonical stops through scrubbing and follows both recorded writers of 35", () => {
     const reader = createRecordLensReader({ sourceId, source });
     expect(reader.stops).toEqual(timeTravel(source).stops);
