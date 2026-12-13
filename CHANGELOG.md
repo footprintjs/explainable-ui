@@ -11,12 +11,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Breaking changes
 
-- Use `foottrace@^3.3.1` for `/record` and scoped Backtrack. The minimum reader rejects ambiguous lookups at duplicate full addresses. Upgrade readers and producers together, refresh the lockfile and check `npm ls foottrace --all` for duplicate installations. Node 22 remains the minimum.
+- The `/record` reader, its controlled time slider and scoped Backtrack now require `foottrace@^3.3.1` instead of `^2.3.1`. The minimum reader rejects ambiguous lookups at duplicate full addresses. Upgrade readers and producers together, refresh the lockfile and check `npm ls foottrace --all` for duplicate installations. Node 22 remains the minimum.
+
+### Installation
+
 - For graphs at the root entry or `/flowchart`, install React, React DOM, `@xyflow/react@^12` and `dagre@^0.8.5`. Graph-only applications can omit Foottrace. For `/record` alone, install React and Foottrace. The graph peers are optional at installation time.
 
 ### Added
 
-- Read saved records and control the time slider through `footprint-explainable-ui/record`.
 - Draw application-supplied geometry, node and edge activity, measured progress, health and confirmed removal in flat and isometric views. Sparse appearance changes use the shared replay step.
 
 ## [3.0.0] - 2026-11-27
