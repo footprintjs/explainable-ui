@@ -1557,6 +1557,7 @@ facts from stage names.
 | `TraceWalkCard` | The tracing stop card with recorded-read chips, an investigation trail and Copy story |
 | `InvestigationPanel` | Host-bound, on-demand recorded cause and impact results with unknown evidence states |
 | `GroupedFlowInvestigation` | Grouped run diagram with on-demand recorded cause, backward relationships and impact |
+| [`DecisionTrail`](src/components/DecisionTrail/README.md) | Compact interactive decision, backward replay, simultaneous observations and separate follow-up events |
 | `FailureExplanationView` | Optional plain-language problem, recorded cause and suggested next step with uncertainty kept visible |
 | `InsightPanel` | Recorder outputs as tabs or a grid — Story, Performance, Quality, Cost |
 | `CompactTimeline` | Collapsed = a row of dots, expanded = the Gantt. The shell's footer |

@@ -12,6 +12,7 @@ export type { ThemeTokens, ThemeMode, FootprintThemeProps, FootprintComponents,
   FootprintIconAdapterProps,
 } from "./theme";
 export * from "./components/GroupedFlowDiagram";
+export * from "./components/DecisionTrail";
 //
 // v6+: recorder-driven only. The legacy spec-walk path was deleted.
 // Drive the chart via `createTraceStructureRecorder` →
