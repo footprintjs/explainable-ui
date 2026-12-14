@@ -1,6 +1,6 @@
 {
   "name": "footprint-explainable-ui",
-  "version": "4.0.0",
+  "version": "4.0.1",
   "description": "React components for inspecting FootPrint workflow execution, recorded state changes and time-travel debugging.",
   "type": "module",
   "main": "./dist/index.cjs",
@@ -109,7 +109,7 @@
     "@vitest/coverage-v8": "^4.1.12",
     "@xyflow/react": "^12.10.2",
     "dagre": "^0.8.5",
-    "footprintjs": "15.0.0-rc.0",
+    "footprintjs": "15.0.0",
     "footprintjs-golden": "npm:footprintjs@9.15.1",
     "foottrace": "3.3.1",
     "jsdom": "^29.1.1",

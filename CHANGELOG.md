@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [4.0.1] - 2026-12-14
+
+### Maintenance
+
+- Use FootPrintJS 15.0.0 to generate and check recordings. The historical
+  fixtures still use 9.15.1. Runtime peer requirements are unchanged.
+
 ## [4.0.0] - 2026-12-13
 
 Promotes the rendering and recorded-evidence changes tested in 4.0.0-rc.1.
