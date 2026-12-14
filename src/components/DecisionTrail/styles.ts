@@ -92,7 +92,7 @@ export const styles = `
 }
 .fp-decision-trail .dt-diamond small {font-size:.7rem}
 .fp-decision-trail .dt-diamond::before {
-  content:""; position:absolute; inset:14%; transform:rotate(45deg); border-radius:12%; z-index:-1;
+  content:""; position:absolute; inset:14.7%; transform:rotate(45deg); border-radius:12%; z-index:-1;
   background:var(--dt-bg); border:2px solid var(--dt-action);
 }
 .fp-decision-trail .dt-diamond:is(:hover,[aria-pressed=true])::before {
