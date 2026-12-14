@@ -33,7 +33,10 @@ it("cancels replay on a view change, updates the selected fact and resets for an
   vi.useFakeTimers();
   const view = render(<DecisionTrail model={model} recordKey={1} />);
   click(/^Trace/);
+  expect(vi.getTimerCount()).toBe(2);
   click(/^Then/);
+  // A subsequent node click also cancels timers. Check the view change on its own.
+  expect(vi.getTimerCount()).toBe(0);
   click(/^Review/);
   act(() => vi.runAllTimers());
   expect(note()).toContain("Review explanation");
