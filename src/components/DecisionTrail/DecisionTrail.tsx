@@ -42,7 +42,8 @@ type Step = "source" | "decision" | "outcome" | `observation-${number}` | `follo
 const back = ["outcome", "decision", "source"] as const;
 
 export function DecisionTrail({ recordKey, model }: DecisionTrailProps) {
-  return <Trail key={recordKey} model={model} />;
+  // React converts keys to strings. Keep numeric and text record IDs distinct.
+  return <Trail key={`${typeof recordKey}:${recordKey}`} model={model} />;
 }
 
 function Trail({ model: m }: { model: DecisionTrailModel }) {

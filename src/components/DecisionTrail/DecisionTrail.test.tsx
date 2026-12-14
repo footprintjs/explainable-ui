@@ -48,6 +48,22 @@ it("cancels replay on a view change, updates the selected fact and resets for an
   expect(screen.queryByText("Checked")).toBeNull();
 });
 
+it("resets a pending replay when a numeric key changes to the same text", () => {
+  vi.useFakeTimers();
+  const view = render(<DecisionTrail model={model} recordKey={1} />);
+  click(/^Trace/);
+  expect(note()).toContain("Paused explanation");
+  expect(vi.getTimerCount()).toBe(2);
+
+  const next = { ...model, source: node("New limit") };
+  view.rerender(<DecisionTrail model={next} recordKey="1" />);
+  expect(note()).toContain("New limit explanation");
+  expect(vi.getTimerCount()).toBe(0);
+  act(() => vi.advanceTimersByTime(650));
+  expect(note()).toContain("New limit explanation");
+  expect(screen.getByRole("button", { name: "Trace" })).toBeTruthy();
+});
+
 it("respects reduced motion and cancels outstanding playback when a fact is selected", () => {
   vi.useFakeTimers();
   render(<DecisionTrail model={model} recordKey={1} />);
