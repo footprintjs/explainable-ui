@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- `DecisionTrail` displays a saved decision with backward replay, dotted context links and a separate view of later events. Hosts supply the evidence, labels and icons.
+
+- Guided investigations can show the recorded wait decision and the later retry in separate paths. Replaying a path never calls the service.
+
+- Opt-in guided investigations show a recorded path back to a supported source, a replay with reduced-motion support and an action to inspect that source’s impact. Hosts may supply a short note for one matching recording, selection and cause.
+
 ## [4.0.0] - 2026-12-13
 
 Promotes the rendering and recorded-evidence changes tested in 4.0.0-rc.1.

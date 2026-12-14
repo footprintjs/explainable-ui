@@ -2,7 +2,14 @@ import { createContext } from "react";
 import type { GroupedFlowDiagramModel } from "./types";
 
 /** Internal composition seam. It affects paint only, never graph membership or evidence. */
-export const RecordedFocusContext = createContext<{ readonly focused: boolean; readonly fitNodeIds?: readonly string[] }>({ focused: false });
+export const RecordedFocusContext = createContext<{
+  readonly focused: boolean;
+  readonly fitNodeIds?: readonly string[];
+  readonly guided?: boolean;
+  /** Admitted path positions only. They never determine routing or selection. */
+  readonly trail?: ReadonlyMap<string, number>;
+  readonly replay?: number;
+}>({ focused: false });
 
 /** Camera containment only. A visible group proxy never becomes the cause or evidence owner. */
 export function visibleRecordedFitTargets(ids: readonly string[], model: GroupedFlowDiagramModel): readonly string[] | undefined {

@@ -1557,6 +1557,7 @@ facts from stage names.
 | `TraceWalkCard` | The tracing stop card with recorded-read chips, an investigation trail and Copy story |
 | `InvestigationPanel` | Host-bound, on-demand recorded cause and impact results with unknown evidence states |
 | `GroupedFlowInvestigation` | Grouped run diagram with on-demand recorded cause, backward relationships and impact |
+| [`DecisionTrail`](src/components/DecisionTrail/README.md) | Compact interactive decision, backward replay, simultaneous observations and separate follow-up events |
 | `FailureExplanationView` | Optional plain-language problem, recorded cause and suggested next step with uncertainty kept visible |
 | `InsightPanel` | Recorder outputs as tabs or a grid — Story, Performance, Quality, Cost |
 | `CompactTimeline` | Collapsed = a row of dots, expanded = the Gantt. The shell's footer |
@@ -2405,6 +2406,22 @@ new port binding replaces the inner diagram and discards all prior camera target
 equivalent same-binding renders preserve it. On a narrow canvas the camera frames the supported root, or the selected item when no root is mapped, rather
 than shrinking every card to fit the entire graph. **Back to selected item** is an
 explicit camera action. Ordinary expansion remains under the user's control.
+
+For a shop owner, opt into `<GroupedFlowInvestigation guided {...props} />`.
+A single recorded failure or an unambiguous error mark offers **Show me why**.
+An error mark alone leaves the step's outcome unchanged. A supported, mapped
+backward path gets a replay and a separate source-impact action. Replay uses
+the existing answer. Selecting a different source asks the same bound port
+for a new answer. The guided view always uses directional coverage.
+
+A guided host can offer `serviceEntry` for a single recorded service error. Bind it to the same port object, recording reference and selected error. The response may carry a verified `serviceWalk`. On desktop the owner can follow the upper arrows back to the wait limit, then inspect the separate retry below. On a phone the two paths run up and down side by side. Replay works without a second request. [Service evidence and fallback](src/components/GroupedFlowInvestigation/serviceWalk/README.md) describes the contract.
+
+The optional `causeNote` has `binding` (the identical port binding object),
+`nodeId`, `rootCause`, `text`, and optionally `nextStep`. Provide reviewed plain
+text of at most 320 characters per field from that record. It is display
+copy only. The library checks identity and evidence eligibility, not the truth
+of prose. Never put a speculative diagnosis or a private identifier in it.
+A new run requires a fresh binding. No explanation service runs in the UI.
 
 The [offline example](examples/grouped-investigation/README.md) uses the canonical
 record adapter and explain function from the accompanying candidate, rather than a
