@@ -109,7 +109,7 @@
     "@vitest/coverage-v8": "^4.1.12",
     "@xyflow/react": "^12.10.2",
     "dagre": "^0.8.5",
-    "footprintjs": "14.11.0",
+    "footprintjs": "15.0.0-rc.0",
     "footprintjs-golden": "npm:footprintjs@9.15.1",
     "foottrace": "3.3.1",
     "jsdom": "^29.1.1",
