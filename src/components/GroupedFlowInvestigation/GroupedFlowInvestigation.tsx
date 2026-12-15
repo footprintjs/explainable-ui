@@ -21,7 +21,11 @@ import { guideFor, readCauseNote } from "./guidedEvidence";
 const action = { font: "inherit", fontSize: 12, border: `1px solid ${theme.border}`, borderRadius: 8, padding: "7px 12px", background: theme.bgElevated, color: theme.textPrimary, cursor: "pointer" };
 
 /** User-initiated investigation over one host-bound recording. No graph storage or causal search lives here. */
-export function GroupedFlowInvestigation(props: GroupedFlowInvestigationProps) {
+export const GroupedFlowInvestigation: {
+  (props: GroupedFlowInvestigationProps): import("react").ReactElement;
+  /** A wrapper need not implement the optional service view. */
+  readonly supportsServiceEntry?: true;
+} = Object.assign(function GroupedFlowInvestigation(props: GroupedFlowInvestigationProps) {
   const admitted = useMemo(() => {
     return projectGroupedFlowDiagram(props.definition, { observation: props.observation });
   }, [props.definition, props.observation]);
@@ -35,9 +39,7 @@ export function GroupedFlowInvestigation(props: GroupedFlowInvestigationProps) {
     <InvestigationPanel port={null} />
   </section>;
   return <BoundGroupedFlowInvestigation {...props} coverageMode={props.guided ? "directional" : coverageMode} port={props.port} admitted={admitted.model} />;
-}
-
-GroupedFlowInvestigation.supportsServiceEntry = true;
+}, { supportsServiceEntry: true as const });
 
 function BoundGroupedFlowInvestigation({ admitted, port, ...props }: GroupedFlowInvestigationProps & { admitted: GroupedFlowDiagramModel; port: InvestigationPort }) {
   const controller = useInvestigationQuery(port, admitGroupedExplanation);

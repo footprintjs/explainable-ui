@@ -2414,7 +2414,32 @@ backward path gets a replay and a separate source-impact action. Replay uses
 the existing answer. Selecting a different source asks the same bound port
 for a new answer. The guided view always uses directional coverage.
 
-A guided host can offer `serviceEntry` for a single recorded service error. Bind it to the same port object, recording reference and selected error. The response may carry a verified `serviceWalk`. On desktop the owner can follow the upper arrows back to the wait limit, then inspect the separate retry below. On a phone the two paths run up and down side by side. Replay works without a second request. [Service evidence and fallback](src/components/GroupedFlowInvestigation/serviceWalk/README.md) describes the contract.
+For a recorded service error, pass the **same `port.binding` object** to
+`serviceEntry.binding`. Set the reference to the host's recording ID and
+`nodeId` to the failed step. Only attach the following extra data to the
+selected error's explanation after validating the saved timeout, successful
+retry and all four links. Omit it when those facts are missing.
+
+```ts
+import type { InvestigationPort, InvestigationResult } from "footprint-explainable-ui";
+
+function serviceExample(port: InvestigationPort, nodeId: string, result: InvestigationResult) {
+  const serviceEntry = { binding: port.binding, nodeId, reference: "run-1",
+    label: "Request paused", action: "Trace back", simulation: "Offline example" };
+  const serviceWalk = {
+    version: 1, selection: nodeId, bindingId: serviceEntry.reference, evidenceRef: "receipt-1",
+    graph: { version: 1, waitMs: 750, stoppedMs: 752, timeoutMs: 903, retryMs: 1053, replyMs: 1900,
+      links: ["deadline-selected", "stopped-on-deadline", "retry-of", "reply-to-retry"] }
+  } as const;
+  const answer: InvestigationResult & { serviceWalk: typeof serviceWalk } = { ...result, serviceWalk };
+  return { serviceEntry, answer };
+}
+```
+
+Pass `serviceEntry` to the guided view and return `answer` from the bound
+port's `explain` for that selection. The two paths show the wait limit and
+the later retry separately. A service reply alone cannot confirm payment
+or customer receipt. Replay uses the saved answer.
 
 The optional `causeNote` has `binding` (the identical port binding object),
 `nodeId`, `rootCause`, `text`, and optionally `nextStep`. Provide reviewed plain
@@ -2424,9 +2449,7 @@ of prose. Never put a speculative diagnosis or a private identifier in it.
 A new run requires a fresh binding. No explanation service runs in the UI.
 
 The [offline example](examples/grouped-investigation/README.md) uses the canonical
-record adapter and explain function from the accompanying candidate, rather than a
-prewritten root-cause answer. This API remains unreleased; application adoption and
-saved-history transport changes are separate work.
+record adapter and explain function to follow links in a synthetic recording.
 
 ### Lazy subflows and progressive presentation
 

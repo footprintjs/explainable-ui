@@ -27,6 +27,7 @@ interface Props {
 function impactText(result: VisualInvestigationResult) {
   const count = result.impact.nodes.filter(id => id !== result.nodeId).length;
   const incomplete = result.impact.confidence !== "complete" || result.impact.gaps.length > 0;
+  if (!count && incomplete) return "The effects are still unknown.";
   return (count ? `${count} linked ${count === 1 ? "step" : "steps"} in this record.` : "No further step is recorded here.") +
     (incomplete ? " Some effects may be missing." : "");
 }
@@ -45,12 +46,14 @@ export function Guide({ guide: { issue, root, path, available }, selected, resul
     result.alternatives.filter(id => id !== result.nodeId).length > 1;
   const title = status === "loading" ? "Checking the saved steps…"
     : result && impact ? `Steps linked to ${selected?.label ?? "this step"}`
+    : impact && status ? "The effects are still unknown."
     : origin ? `${actions.failed ? "Why it stopped" : "Recorded source"} · ${origin.label}`
     : multiple ? "Several possible reasons"
     : status ? "The reason is still unknown"
     : start ? start.label : "Where did it stop?";
   const text = status === "loading" ? undefined
     : result && impact ? impactText(result)
+    : impact && status ? "We couldn’t check which steps were affected."
     : origin ? note?.text ?? "The recorded trail leads here. See the linked steps below."
     : multiple ? "The record does not single out one cause."
     : status ? "This record doesn't establish a cause. Check the original response before acting."

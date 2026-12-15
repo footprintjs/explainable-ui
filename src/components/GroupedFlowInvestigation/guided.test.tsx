@@ -101,3 +101,32 @@ it("discards a pending answer on a recording change with identical node IDs", as
   await screen.findByText("The reason is still unknown");
   expect(screen.queryByText("Zero delivery options.")).toBeNull();
 });
+
+it("accepts a component wrapper without static capability flags", () => {
+  const Wrapped: typeof GroupedFlowInvestigation = props => <GroupedFlowInvestigation {...props} />;
+  render(<Wrapped {...sample().settings} />);
+  expect(GroupedFlowInvestigation.supportsServiceEntry).toBe(true);
+  expect(screen.getByText("Show me why")).toBeTruthy();
+});
+
+it.each(["unavailable", "timeout", "empty", "rejected", "crossed"] as const)(
+  "keeps the impact answer separate from the cause when a lookup is %s", async kind => {
+    const { settings, ids } = sample();
+    const port: typeof settings.port = { ...settings.port, explain: async (id, context) => {
+      if (id !== ids.shipping) return settings.port.explain(id, context);
+      if (kind === "rejected") throw new Error("Read failed");
+      if (kind === "crossed") return settings.port.explain(ids.failure, context);
+      const result = await settings.port.explain(id, context);
+      return { ...result, impact: { nodes: [], edges: [], confidence: kind === "empty" ? "complete" : "incomplete",
+        gaps: kind === "empty" ? [] : [{ code: kind, evidence: [] }] } };
+    } };
+    render(<GroupedFlowInvestigation {...settings} port={port} />);
+    inspect();
+    fireEvent.click(await screen.findByText("What did Shipping rates affect?"));
+    await screen.findByText(kind === "empty" ? "No further step is recorded here." : "The effects are still unknown.");
+    expect(screen.queryByText("The reason is still unknown")).toBeNull();
+    if (kind !== "empty") expect(screen.queryByText(/No further step is recorded/)).toBeNull();
+    fireEvent.click(screen.getByText("Back to No shipping option"));
+    await screen.findByText("Zero delivery options.");
+  }
+);
