@@ -7,6 +7,7 @@ export type { LensTheme, LensView, LensCommentaryOptions, LensWorkbenchContextVa
 export type { LensLayoutDefinition, LensLayoutSurface } from "./model/lensLayout";
 export type { FlowchartRenderer, FlowchartOptions } from "./model/flowchart";
 export * from "./components/GroupedFlowDiagram";
+export * from "./components/DecisionTrail";
 export type { StageSnapshot, Size, BaseComponentProps, NarrativeEntry } from "./types";
 
 // Theme

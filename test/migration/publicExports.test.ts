@@ -21,6 +21,10 @@ const consumerLeaves = consumerFields.flatMap(key =>
 );
 
 const groupedFlowExports = [
+  { name: "DecisionTrail", kind: "value" },
+  { name: "DecisionTrailModel", kind: "type" },
+  { name: "DecisionTrailProps", kind: "type" },
+  { name: "TrailNode", kind: "type" },
   { name: "GroupedFlowDiagram", kind: "value" },
   { name: "GroupedFlowDiagramProps", kind: "type" },
   { name: "projectGroupedFlowDiagram", kind: "value" },

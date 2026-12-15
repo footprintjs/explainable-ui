@@ -34,7 +34,7 @@ const buttonStyle: CSSProperties = { font: "inherit", fontSize: 12, border: `1px
 
 /** Reusable view of host-supplied structure and facts. It neither executes flows nor discovers causes. */
 export function GroupedFlowDiagram(props: GroupedFlowDiagramProps) {
-  const { focused: recordedFocus, fitNodeIds } = useContext(RecordedFocusContext);
+  const { focused: recordedFocus, fitNodeIds, guided, trail } = useContext(RecordedFocusContext);
   const [localExpanded, setLocalExpanded] = useState<readonly string[]>(props.defaultExpandedGroupIds ?? []);
   const [localSelected, setLocalSelected] = useState<string>();
   const wrapper = useRef<HTMLDivElement>(null);
@@ -84,12 +84,13 @@ export function GroupedFlowDiagram(props: GroupedFlowDiagramProps) {
     }
     return new Map(model.definition.nodes.map((node, index) => {
       const duplicate = (counts.get(node.label) ?? 0) > 1;
+      if (guided && !duplicate) return [node.id, ""];
       if (node.kind === "group" && duplicate) return [node.id, `Group ${groupIndex.get(node.id)}`];
       const context = node.parentId ? `Group ${groupIndex.get(node.parentId)}` : "";
       const siblingDuplicate = (siblingCounts.get(JSON.stringify([node.parentId ?? null, node.label])) ?? 0) > 1;
       return [node.id, [context, siblingDuplicate || (!node.parentId && duplicate) ? `Item ${index + 1}` : ""].filter(Boolean).join(" · ")];
     }));
-  }, [props.definition, model]);
+  }, [props.definition, model, guided]);
   const ports = new Map<string, RecordedPort[]>();
   for (const item of overlay ?? []) {
     const route = routing?.routes.get(item.relationship.id); if (!route) continue;
@@ -97,7 +98,8 @@ export function GroupedFlowDiagram(props: GroupedFlowDiagramProps) {
   }
   const nodes: DiagramReactNode[] = model?.nodes.map(item => ({ id: item.node.id, type: item.expanded ? "flowDiagramGroup" : "flowDiagramItem",
     parentId: item.parentId, position: item.position, width: item.width, height: item.height,
-    style: { width: item.width, height: item.height, pointerEvents: "all", ...(recordedFocus && !item.highlighted ? { opacity: .28 } : {}) }, draggable: false, selectable: false,
+    style: { width: item.width, height: item.height, pointerEvents: "all",
+      ...(recordedFocus && !item.highlighted ? { opacity: .28 } : guided && item.state === "not-run" ? { opacity: .58 } : {}) }, draggable: false, selectable: false,
     data: { item, caption: names.get(item.node.id) ?? "", selected: item.node.id === selected,
       direction: model.direction, canToggle, recordedPorts: ports.get(item.node.id), onToggle: (id: string) => {
         requestFocus(narrow ? [id] : undefined);
@@ -106,7 +108,7 @@ export function GroupedFlowDiagram(props: GroupedFlowDiagramProps) {
   })) ?? [];
   const edges: Edge[] = model?.edges.map(item => {
     const color = item.highlighted ? theme.tracing : theme.textMuted;
-    return { id: item.edge.id, source: item.source, target: item.target, type: "smoothstep", label: item.edge.label, ...(recordedFocus ? { hidden: true } : {}),
+    return { id: item.edge.id, source: item.source, target: item.target, type: guided ? "default" : "smoothstep", label: item.edge.label, ...(recordedFocus ? { hidden: true } : {}),
       className: `gfd-edge-${item.state}${item.highlighted ? " gfd-edge-highlighted" : ""}`,
       ariaLabel: `${item.edge.label ?? "Relationship"}. ${item.state === "observed" ? "Recorded" : item.state === "not-taken" ? "Not taken (recorded)" : "Not verified"}${item.collapsed ? ". Grouped view of the original relationship" : ""}.`,
       markerEnd: { type: MarkerType.ArrowClosed, color },
@@ -126,14 +128,18 @@ export function GroupedFlowDiagram(props: GroupedFlowDiagramProps) {
   for (const item of overlay ?? []) {
     const relationship = item.relationship;
     const route = routing?.routes.get(relationship.id); if (!route) continue;
-    const color = relationship.direction === "backward" ? theme.error : relationship.direction === "forward" ? theme.tracing : theme.textSecondary;
+    const step = trail?.get(relationship.source);
+    const hop = !item.collapsed && relationship.direction === "backward" && step !== undefined &&
+      trail?.get(relationship.target) === step + 1 ? step : undefined;
+    const color = guided ? (hop !== undefined || relationship.direction === "forward" ? theme.tracing : theme.textSecondary)
+      : relationship.direction === "backward" ? theme.error : relationship.direction === "forward" ? theme.tracing : theme.textSecondary;
     edges.push({ id: relationship.id, source: item.source, target: item.target, type: "recordedRelationship",
       sourceHandle: route.sourcePort.id, targetHandle: route.targetPort.id,
       label: `${recordedAttributionLabel(relationship.attribution)} · ${relationship.kind}`,
       ariaLabel: `${relationship.direction === "backward" ? "Backward source trail, not a failed step. " : relationship.direction === "forward" ? "Forward recorded impact. " : "Recorded dependency. "}${recordedAttributionLabel(relationship.attribution)}. ${relationship.kind} dependency.${item.collapsed ? " Grouped view of the original relationship." : ""}`,
-      data: { relationship, collapsed: item.collapsed, route }, className: "gfd-recorded-relationship",
+      data: { relationship, collapsed: item.collapsed, route, hop }, className: "gfd-recorded-relationship",
       markerEnd: { type: MarkerType.ArrowClosed, color, width: 14, height: 14 },
-      style: { stroke: color, strokeWidth: 1.8, ...(relationship.attribution === "stage" ? { strokeDasharray: "6 5" } : {}) },
+      style: { stroke: color, strokeWidth: hop === undefined ? 1.8 : 3.5, ...(relationship.attribution === "stage" ? { strokeDasharray: "6 5" } : {}) },
       labelStyle: { fill: theme.textPrimary, fontSize: 12 }, labelBgStyle: { fill: theme.bgElevated }, labelBgPadding: [7, 4] });
   }
   useEffect(() => {
@@ -168,9 +174,7 @@ export function GroupedFlowDiagram(props: GroupedFlowDiagramProps) {
     {props.expandedGroupIds === undefined && props.selectedNodeId === undefined && <button type="button" style={buttonStyle} onClick={() => { setLocalExpanded([]); setLocalSelected(undefined); }}>Reset view</button>}
   </section>;
 
-  return <section className={props.className} aria-label={props["aria-label"] ?? "Grouped flow diagram"}
-    data-camera-focus={focusIds?.join(" ") ?? "overview"} data-narrow={narrow} data-direction={model.direction} data-investigation-focus={recordedFocus}
-    style={{ display: "flex", flexDirection: "column", width: "100%", height: 560, minHeight: 320, minWidth: 0, fontFamily: theme.fontSans, color: theme.textPrimary, ...props.style }}>
+  const controls = (
     <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8, padding: "10px 0" }}>
       <button type="button" style={buttonStyle} disabled={recordedFocus && !fitTargets?.length} onClick={() => {
         if (recordedFocus) { if (fitTargets?.length) requestFocus(fitTargets); }
@@ -187,6 +191,11 @@ export function GroupedFlowDiagram(props: GroupedFlowDiagramProps) {
       }}>{recordedFocus ? "All recorded connections" : "Focus highlighted path"}</button>
       <span style={{ fontSize: 11, color: theme.textSecondary }}>Open a flow to see its steps. Missing information stays unknown.</span>
     </div>
+  );
+  return <section className={props.className} aria-label={props["aria-label"] ?? "Grouped flow diagram"}
+    data-camera-focus={focusIds?.join(" ") ?? "overview"} data-narrow={narrow} data-direction={model.direction} data-investigation-focus={recordedFocus}
+    style={{ display: "flex", flexDirection: "column", width: "100%", height: guided && narrow ? 500 : 560, minHeight: 320, minWidth: 0, fontFamily: theme.fontSans, color: theme.textPrimary, ...props.style }}>
+    {!guided && controls}
     {recordedFocus && !fitTargets?.length && <p role="status">The recorded view cannot be fitted yet. Check its diagram mapping or expand the containing flow.</p>}
     <div ref={wrapper} style={{ flex: 1, minHeight: 220, minWidth: 0, border: `1px solid ${theme.border}`, borderRadius: 16, overflow: "hidden", background: theme.bg }}>
       <ReactFlow nodes={nodes} edges={edges} nodeTypes={diagramNodeTypes} edgeTypes={recordedRelationshipEdgeTypes}
@@ -198,6 +207,7 @@ export function GroupedFlowDiagram(props: GroupedFlowDiagramProps) {
     {!!routing?.undrawn && <p role="status" data-routing-unavailable={routing.undrawn} style={{ margin: "8px 0 0", fontSize: 12 }}>
       {routing.undrawn} recorded {routing.undrawn === 1 ? "connection could" : "connections could"} not be drawn. Expand the flow or inspect the recorded evidence. The explanation is unchanged.
     </p>}
-    <p style={{ margin: "8px 0 0", fontSize: 11, color: theme.textSecondary }}>✓ Completed step · × Failed step · ? Unknown · Dashed relationship: not verified or recorded as not taken{overlay.length > 0 ? " · Warm backward links: recorded sources, not failed steps · Teal forward links: recorded impact, not proof of harm" : ""}</p>
+    {guided && <details style={{ fontSize: 13, paddingTop: 8 }}><summary style={{ cursor: "pointer" }}>Map controls</summary>{controls}</details>}
+    <p style={{ margin: "8px 0 0", fontSize: 11, color: theme.textSecondary }}>✓ Completed step · × Failed step · ? Unknown · Dashed relationship: not verified or recorded as not taken{overlay.length > 0 && !guided ? " · Warm backward links: recorded sources, not failed steps · Teal forward links: recorded impact, not proof of harm" : ""}</p>
   </section>;
 }
