@@ -22,7 +22,7 @@ const action = { font: "inherit", fontSize: 12, border: `1px solid ${theme.borde
 
 /** User-initiated investigation over one host-bound recording. No graph storage or causal search lives here. */
 export const GroupedFlowInvestigation: {
-  (props: GroupedFlowInvestigationProps): import("react").ReactElement;
+  (props: GroupedFlowInvestigationProps): import("react").JSX.Element;
   /** A wrapper need not implement the optional service view. */
   readonly supportsServiceEntry?: true;
 } = Object.assign(function GroupedFlowInvestigation(props: GroupedFlowInvestigationProps) {

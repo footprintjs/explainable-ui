@@ -104,7 +104,9 @@ it("discards a pending answer on a recording change with identical node IDs", as
 
 it("accepts a component wrapper without static capability flags", () => {
   const Wrapped: typeof GroupedFlowInvestigation = props => <GroupedFlowInvestigation {...props} />;
-  render(<Wrapped {...sample().settings} />);
+  const element = Wrapped(sample().settings);
+  expect(element.props.guided).toBe(true);
+  render(element);
   expect(GroupedFlowInvestigation.supportsServiceEntry).toBe(true);
   expect(screen.getByText("Show me why")).toBeTruthy();
 });
