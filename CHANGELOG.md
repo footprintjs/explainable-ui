@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [4.1.0] - 2026-12-15
+
 ### Added
 
 - `DecisionTrail` displays a saved decision with backward replay, dotted context links and a separate view of later events. Hosts supply the evidence, labels and icons.
