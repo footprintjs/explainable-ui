@@ -7,8 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [4.2.0] - 2026-12-19
+
 ### Added
 
+- The recording entry and Scoped Backtrack now accept Foottrace 4. Development uses FootPrintJS 15.2.0. The packaged recording entry is tested without an engine. Version 3.3.1 and later 3.x readers remain supported.
 - Investigation panels and grouped diagrams now label recorded computations as derived data links. They still reject computations presented as control flow.
 
 ## [4.1.0] - 2026-12-15

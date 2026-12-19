@@ -379,7 +379,9 @@ try {
     directory: join(scratch, "reader-before-address-fix"), archive, env,
     react: evidence.gates.graphWithoutReader.versions.react, version: "3.3.0", code: "ERESOLVE",
   });
-  const prerequisites = installConsumer({ fixture, archive, repo, env });
+  const reader = process.argv.includes("--reader-4") ? "4.0.0" : "3.3.1";
+  const prerequisites = installConsumer({ fixture, archive, repo, env, reader });
+  assert.equal(prerequisites.versions.foottrace, reader);
   compareInstalledFiles(unpacked, installed);
   const fixtureDirectory = join(repo, "pilots/record-lens/fixtures");
   const fixtureHashes = json(
@@ -489,7 +491,8 @@ try {
   compareInstalledFiles(unpacked, installed);
   writeJSON(join(scratch, "verification.json"), evidence);
   if (process.env.UI_PACKED_REVIEW) {
-    writeJSON(join(dirname(resolve(repo, process.env.UI_PACKED_REVIEW)), "record-consumer-verification.json"), evidence);
+    const file = reader === "3.3.1" ? "record-consumer-verification.json" : "record-consumer-verification-v4.json";
+    writeJSON(join(dirname(resolve(repo, process.env.UI_PACKED_REVIEW)), file), evidence);
   }
   console.log(JSON.stringify(evidence, null, 2));
   if (keep) console.log(`Retained record-consumer evidence: ${scratch}`);

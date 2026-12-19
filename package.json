@@ -1,6 +1,6 @@
 {
   "name": "footprint-explainable-ui",
-  "version": "4.1.0",
+  "version": "4.2.0",
   "description": "React components for inspecting FootPrint workflow execution, recorded state changes and time-travel debugging.",
   "type": "module",
   "main": "./dist/index.cjs",
@@ -60,7 +60,7 @@
     "audit:evidence": "node scripts/dependency-audit/collect.mjs",
     "test:dependency-audit": "node --test scripts/dependency-audit/*.test.mjs",
     "typecheck:record-pilot": "node pilots/record-lens/require-node.mjs && tsc -p pilots/record-lens/tsconfig.json --noEmit",
-    "test:record-pilot": "node pilots/record-lens/require-node.mjs && npm run typecheck:record-pilot && vitest run --config pilots/record-lens/vitest.config.ts && node pilots/record-lens/verify-package.mjs",
+    "test:record-pilot": "node pilots/record-lens/require-node.mjs && npm run typecheck:record-pilot && vitest run --config pilots/record-lens/vitest.config.ts && node pilots/record-lens/verify-package.mjs && node pilots/record-lens/verify-package.mjs --reader-4",
     "test": "npm run typecheck:test && vitest run",
     "test:watch": "vitest",
     "clean": "rm -rf dist",
@@ -79,7 +79,7 @@
   "peerDependencies": {
     "@xyflow/react": "^12.0.0",
     "dagre": "^0.8.5",
-    "foottrace": "^3.3.1",
+    "foottrace": "^3.3.1 || ^4.0.0",
     "react": ">=18.0.0",
     "react-dom": ">=18.0.0"
   },
@@ -109,9 +109,9 @@
     "@vitest/coverage-v8": "^4.1.12",
     "@xyflow/react": "^12.10.2",
     "dagre": "^0.8.5",
-    "footprintjs": "15.0.0",
+    "footprintjs": "15.2.0",
     "footprintjs-golden": "npm:footprintjs@9.15.1",
-    "foottrace": "3.3.1",
+    "foottrace": "4.0.0",
     "jsdom": "^29.1.1",
     "publint": "^0.3.0",
     "react": "^19.2.5",

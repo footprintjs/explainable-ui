@@ -43,13 +43,13 @@ function packageNames(modules) {
 }
 
 /** The consuming app declares the peers required for its chosen entry. */
-export function installConsumer({ fixture, archive, repo, env, graph = false, versions: suppliedVersions, installedNpm = false }) {
+export function installConsumer({ fixture, archive, repo, env, graph = false, reader, versions: suppliedVersions, installedNpm = false }) {
   const modules = join(fixture, 'node_modules');
   const peers = graph
     ? ['react', 'react-dom', '@xyflow/react', 'dagre']
     : ['react', 'foottrace', '@types/react'];
   const versions = suppliedVersions ?? Object.fromEntries(peers.map(name =>
-    [name, readJSON(join(repo, 'node_modules', name, 'package.json')).version]));
+    [name, name === 'foottrace' ? reader : readJSON(join(repo, 'node_modules', name, 'package.json')).version]));
   const packageName = 'footprint-explainable-ui';
   mkdirSync(fixture);
   writeFileSync(join(fixture, 'package.json'), JSON.stringify({
@@ -74,8 +74,8 @@ export function installConsumer({ fixture, archive, repo, env, graph = false, ve
         'if(typeof ui.ExplainableShell!=="function" || !chart.TracedFlow) throw new Error("Missing graph API");' + missingReader], { cwd: fixture, env });
     }
   } else {
-    assert.equal(versions.foottrace, '3.3.1', 'Test the lowest supported Foottrace release');
-    assert.equal(readJSON(join(installed, 'package.json')).peerDependencies.foottrace, '^3.3.1');
+    assert.ok(['3.3.1', '4.0.0'].includes(versions.foottrace), 'Expected an exact supported reader floor');
+    assert.equal(readJSON(join(installed, 'package.json')).peerDependencies.foottrace, '^3.3.1 || ^4.0.0');
     assert.equal(readJSON(join(modules, 'foottrace', 'package.json')).version, versions.foottrace);
     assert.deepEqual(packages, [packageName, 'foottrace', 'react', '@types/react', 'csstype'].sort(),
       'The record-only React 19 installation must have exactly one physical copy of each declared package');
