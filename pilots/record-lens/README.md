@@ -1,6 +1,6 @@
 # Recording reader verification
 
-The public `footprint-explainable-ui/record` entry reads saved records with `foottrace@^3.3.1` on
+The public `footprint-explainable-ui/record` entry reads saved records with `foottrace@^3.3.1` or `foottrace@^4.0.0` on
 Node 22+. The Node 22 CI lane runs these narrow reader tests and then checks the
 built package from isolated consumers. The saved Flow and HCI fixtures include
 their original producer versions and hashes. The tests read their existing bytes
@@ -12,7 +12,8 @@ Run the full package build, then run `npm run test:record-pilot`.
 checking enabled. The package gate checks the actual packed archive, both ESM and
 CommonJS, and declarations under NodeNext and bundler resolution. The isolated
 record-only consumer excludes engine and diagram dependencies. It checks the installed
-reader at 3.3.1 and requires npm to reject 1.7.0, 2.3.0, 2.3.1 and 3.3.0.
+reader at 3.3.1 and 4.0.0 in separate installations. CI uses the same packed
+archive for both and requires npm to reject 1.7.0, 2.3.0, 2.3.1 and 3.3.0.
 The graph-only consumer still checks installation without a reader.
 
 `shared-reader.pilot.ts` exercises both branches of the saved total of 35,

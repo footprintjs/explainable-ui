@@ -42,14 +42,16 @@ For the root or `/flowchart` entry, install these graph peers in your app:
 npm install react react-dom @xyflow/react@^12 dagre@^0.8.5
 ```
 
-Scoped Backtrack through the root entry also requires `foottrace@^3.3.1`, loaded on demand.
+Scoped Backtrack through the root entry also loads `foottrace` on demand. It accepts `^3.3.1` or `^4.0.0`.
 
 For `/record`, install the recording peers. Importing the recording entry without Foottrace produces the normal missing-peer module error.
 
 ```bash
-npm install react 'foottrace@^3.3.1'
+npm install react 'foottrace@^4.0.0'
 ```
 
+The recording entry works without an engine. If your application also uses
+FootPrintJS, use 15.2.0 or a compatible release with Foottrace 4.
 When upgrading from Foottrace 2, update the packages that share your recordings
 together. Check `npm ls foottrace --all` for multiple installations. Version 3.3.1
 rejects ambiguous lookups when two entries share the same full address. Keep the
