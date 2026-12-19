@@ -4,6 +4,7 @@ const attributions = Object.freeze({
   stage: Object.freeze({ label: "Step-level link", caption: "Step" }),
   "recorded-control": Object.freeze({ label: "Recorded control", caption: undefined }),
   "recorded-read": Object.freeze({ label: "Recorded read", caption: "Read" }),
+  "recorded-derivation": Object.freeze({ label: "Recorded computation", caption: "Derived" }),
   "recorded-write": Object.freeze({ label: "Recorded write (retained value)", caption: "Kept" }),
 });
 
@@ -13,9 +14,11 @@ export function isRecordedAttribution(value: unknown): value is RecordedAttribut
   return typeof value === "string" && Object.prototype.hasOwnProperty.call(attributions, value);
 }
 
-/** A retained-write proof is a data relationship; legacy attribution/kind admission is unchanged. */
+/** Retained values and computations both describe data relationships. */
 export function admitsRecordedAttribution(value: unknown, kind: unknown): value is RecordedAttribution {
-  return isRecordedAttribution(value) && (value !== "recorded-write" || kind === "data");
+  if (!isRecordedAttribution(value)) return false;
+  if (value === "recorded-write" || value === "recorded-derivation") return kind === "data";
+  return true;
 }
 
 export function recordedAttributionLabel(value: RecordedAttribution): string {

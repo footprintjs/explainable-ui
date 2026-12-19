@@ -9,6 +9,10 @@ value. Its caption is **Kept**, separate from **Read**. It does not prove which
 expression computed an output, workflow order, a provider fault or an external
 effect. This module does not discover or authenticate evidence.
 
+`recorded-derivation` links a written value to its recorded computation. Its
+caption is **Derived**. Only data relationships may carry this attribution.
+The display never reconstructs an operand from the caption.
+
 The existing endpoint, scope, proof, uncertainty, getter and work limits remain
 with each admission boundary. Legacy attribution/kind combinations are unchanged;
 unknown values and control-kind retained writes are refused.

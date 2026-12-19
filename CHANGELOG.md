@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- Investigation panels and grouped diagrams now label recorded computations as derived data links. They still reject computations presented as control flow.
+
 ## [4.1.0] - 2026-12-15
 
 ### Added
