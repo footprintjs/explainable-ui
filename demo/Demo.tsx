@@ -6,6 +6,7 @@ import graphData from "./sample-graph.json";
 import runData from "./sample-run.json";
 import subflowRunData from "./sample-subflow-run.json";
 import retryRunData from "./sample-retry-run.json";
+import { Opening } from "./Opening";
 
 // Rehydrate the JSON fixture: RuntimeOverlay.errors is a Map at runtime,
 // serialized as entry pairs by generate-run.ts.
@@ -68,7 +69,7 @@ function ChartCard({
     >
       <div style={{ padding: "9px 14px", borderBottom: "1px solid #eef2f7" }}>
         <div style={{ fontSize: 14, fontWeight: 600, color: "#0f172a" }}>{title}</div>
-        <div style={{ fontSize: 12, color: "#94a3b8" }}>{subtitle}</div>
+        <div style={{ fontSize: 12, color: "#64748b" }}>{subtitle}</div>
       </div>
       <div style={{ height }}>
         <TracedFlow graph={graph as never} groupedSubflows={groupedSubflows} />
@@ -80,16 +81,7 @@ function ChartCard({
 export function Demo() {
   return (
     <div style={{ fontFamily: "system-ui, sans-serif", padding: 24, maxWidth: 1200, margin: "0 auto" }}>
-      <h1 style={{ fontSize: 20, margin: "0 0 4px" }}>explainable-ui — flowchart gallery</h1>
-      <p style={{ margin: "0 0 20px" }}>
-        <a href="https://footprintjs.github.io/explainable-ui/local-playground/">Explore seven recorded workflows</a>
-        {" — replay, Developer / Commentary details, and configurable node icons."}
-        {" "}<a href="https://footprintjs.github.io/explainable-ui/local-playground/?look=isometric">Try the isometric view</a>.
-        {" "}<a href="./deployment-shapes/">Deployment shapes and lazy server details</a>.
-        {" "}<a href="./diagram-appearance/">Document handoff with live and saved diagram observations</a>.
-        {" "}<a href="./headless-controller/">One controller with custom controls and a shared Shell</a>.
-        {" "}<a href="./record-slider/">Foottrace record slider for Go, HCI, Viz and pricing</a>.
-      </p>
+      <Opening />
 
       {/* THE full shell on a REAL generated run (demo/generate-run.ts) —
           exercise the Data Trace tab: scrub to Quote, open Inspector →
@@ -152,7 +144,7 @@ export function Demo() {
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fill, minmax(380px, 1fr))",
+          gridTemplateColumns: "repeat(auto-fill, minmax(min(380px, 100%), 1fr))",
           gap: 16,
           marginBottom: 16,
         }}
