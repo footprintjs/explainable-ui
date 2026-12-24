@@ -1,0 +1,15 @@
+.opening { margin: 0 0 20px; }
+.opening h1 { margin: 0; font-size: 28px; line-height: 1.2; letter-spacing: -0.02em; color: #0f172a; }
+.opening p { margin: 6px 0 14px; max-width: 56rem; font-size: 16px; line-height: 1.5; color: #475569; }
+.opening nav { display: flex; flex-wrap: wrap; gap: 8px; }
+.opening a {
+  padding: 5px 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 999px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #334155;
+  text-decoration: none;
+}
+.opening a:hover { border-color: #6366f1; color: #4338ca; }
+.opening a:focus-visible { outline: 2px solid #6366f1; outline-offset: 2px; }
