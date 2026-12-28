@@ -111,7 +111,7 @@
     "dagre": "^0.8.5",
     "footprintjs": "15.2.0",
     "footprintjs-golden": "npm:footprintjs@9.15.1",
-    "foottrace": "4.0.0",
+    "foottrace": "4.6.3",
     "jsdom": "^29.1.1",
     "publint": "^0.3.0",
     "react": "^19.2.5",
